@@ -1,0 +1,259 @@
+{
+  "repository": "All-in-One",
+  "count": 23,
+  "submodules": [
+    {
+      "name": "a-evolve",
+      "path": "a-evolve",
+      "url": "https://github.com/A-EVO-Lab/a-evolve",
+      "branch": "main",
+      "commit": "c9d4789f2be499589d543aa08e74d05d10d93177",
+      "category": "evolution_infra",
+      "footprint": "light",
+      "local_status": "complete",
+      "description": "Filesystem-contract agent evolution engine (AgentWorkspace, Solver, Observer, Evolver, Git rollback)"
+    },
+    {
+      "name": "agent-zero",
+      "path": "agent-zero",
+      "url": "https://github.com/agent0ai/agent-zero",
+      "branch": "main",
+      "commit": "baadd0dd0b09fa769a1027c183b964be85d5c8cc",
+      "category": "agent_runtime",
+      "footprint": "medium",
+      "local_status": "complete",
+      "description": "Dockerized Linux desktop agent with browser DOM annotation, cowork, skills, and plugins"
+    },
+    {
+      "name": "aider",
+      "path": "aider",
+      "url": "https://github.com/Aider-AI/aider",
+      "branch": "main",
+      "commit": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+      "category": "coding_agent",
+      "footprint": "light",
+      "local_status": "complete",
+      "description": "Terminal git-aware AI pair programmer"
+    },
+    {
+      "name": "airllm",
+      "path": "airllm",
+      "url": "https://github.com/lyogavin/airllm",
+      "branch": "main",
+      "commit": "64a4e4fc3749aa7dc9bba4788f560ed0d7e74bd2",
+      "category": "inference",
+      "footprint": "medium",
+      "local_status": "complete",
+      "description": "Low-VRAM (4-12 GB) layer-wise and MoE per-expert streaming inference for 70B-2.8T models"
+    },
+    {
+      "name": "deep-neuroevolution",
+      "path": "deep-neuroevolution",
+      "url": "https://github.com/uber-research/deep-neuroevolution",
+      "branch": "master",
+      "commit": "6ab22e190d3c0102a945dcce0c1d744eb610bdb9",
+      "category": "rl_evolution",
+      "footprint": "medium",
+      "local_status": "complete",
+      "description": "Distributed Evolution Strategies and DeepGA for neural RL policies"
+    },
+    {
+      "name": "devika",
+      "path": "devika",
+      "url": "https://github.com/stitionai/devika",
+      "branch": "main",
+      "commit": "80bb343cbe4a4e5f5a0ba08d2524920139baceb6",
+      "category": "coding_agent",
+      "footprint": "light",
+      "local_status": "experimental_prototype",
+      "description": "Early experimental AI software engineer prototype (incomplete features)"
+    },
+    {
+      "name": "EvoAgentX",
+      "path": "EvoAgentX",
+      "url": "https://github.com/EvoAgentX/EvoAgentX",
+      "branch": "main",
+      "commit": "aad19b912f640161ea07e8904d9237cd34fde5f1",
+      "category": "workflow_evolution",
+      "footprint": "medium",
+      "local_status": "complete",
+      "description": "Automatic multi-agent workflow DAG builder, HITL interceptor, and TextGrad/MIPRO/AFlow/MAP-Elites optimizers"
+    },
+    {
+      "name": "evolver",
+      "path": "evolver",
+      "url": "https://github.com/EvoMap/evolver",
+      "branch": "main",
+      "commit": "d9df8fb6cad2b17b86a5ec1675d16448efd9d8be",
+      "category": "evolution_infra",
+      "footprint": "light",
+      "local_status": "complete",
+      "description": "Node.js GEP protocol self-evolution engine encoding runtime history into Gene and Capsule assets"
+    },
+    {
+      "name": "gpt4free",
+      "path": "gpt4free",
+      "url": "https://github.com/xtekky/gpt4free",
+      "branch": "main",
+      "commit": "17d22c403418eb4facd1a4658623f3c2ddc4cedf",
+      "category": "inference_unofficial",
+      "footprint": "light",
+      "local_status": "dev_only_unofficial",
+      "description": "Multi-provider unofficial LLM/media aggregator (unstable for production; dev prototyping only)"
+    },
+    {
+      "name": "hermes-agent",
+      "path": "hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "branch": "main",
+      "commit": "bfc014e3a8a462290c5114a9e7f6959559a3b9bf",
+      "category": "agent_runtime",
+      "footprint": "light",
+      "local_status": "complete",
+      "description": "Persistent multi-platform agent with subagents, cron, Python RPC scripting, FTS5 recall, and skill learning"
+    },
+    {
+      "name": "intercode",
+      "path": "intercode",
+      "url": "https://github.com/princeton-nlp/intercode",
+      "branch": "master",
+      "commit": "c3e46d827cfc9d4c704ec078f7abf9f41e3191d8",
+      "category": "eval_sandbox",
+      "footprint": "medium",
+      "local_status": "complete",
+      "description": "Dockerized interactive Bash/SQL/Python benchmark environments with execution feedback"
+    },
+    {
+      "name": "kimi-k3-in-c",
+      "path": "kimi-k3-in-c",
+      "url": "https://github.com/FareedKhan-dev/kimi-k3-in-c.git",
+      "branch": "main",
+      "commit": "85ab2cd901aa81b70caac7711f06864d594b8ff3",
+      "category": "inference",
+      "footprint": "medium",
+      "local_status": "complete",
+      "description": "Portable C99 CPU inference engine running 2.78T Kimi K3 in ~8 GB RAM without GPUs"
+    },
+    {
+      "name": "ollama",
+      "path": "ollama",
+      "url": "https://github.com/ollama/ollama",
+      "branch": "main",
+      "commit": "8d8c701d6a8a7f4129488d7698e3ae02d24e223c",
+      "category": "inference",
+      "footprint": "medium",
+      "local_status": "complete",
+      "description": "Local GGUF/model runner with OpenAI-compatible HTTP API"
+    },
+    {
+      "name": "openevolve",
+      "path": "openevolve",
+      "url": "https://github.com/algorithmicsuperintelligence/openevolve",
+      "branch": "main",
+      "commit": "411fb59c886c18704caaffb611e17cf9e7d824d2",
+      "category": "code_evolution",
+      "footprint": "light",
+      "local_status": "complete",
+      "description": "Evolutionary coding agent optimizing algorithms, math, and GPU kernels against evaluators"
+    },
+    {
+      "name": "OpenHands",
+      "path": "OpenHands",
+      "url": "https://github.com/OpenHands/OpenHands",
+      "branch": "main",
+      "commit": "1708efc446082894e244c78af3c67da780d33369",
+      "category": "agent_runtime",
+      "footprint": "medium",
+      "local_status": "complete",
+      "description": "Self-hosted Agent Canvas control center for coding agents across local, Docker, and cloud ACP backends"
+    },
+    {
+      "name": "ouroboros",
+      "path": "ouroboros",
+      "url": "https://github.com/razzant/ouroboros",
+      "branch": "main",
+      "commit": "ca76d76ca2f645c25b528575869e2dff132a75ea",
+      "category": "self_modifying_agent",
+      "footprint": "light",
+      "local_status": "complete",
+      "description": "Constitution-driven (BIBLE.md) persistent self-modifying agent with review gates and git continuity"
+    },
+    {
+      "name": "self_improving_coding_agent",
+      "path": "self_improving_coding_agent",
+      "url": "https://github.com/MaximeRobeyns/self_improving_coding_agent",
+      "branch": "master",
+      "commit": "ed8275dca4d3c5dbf77229964351fe9b424797dc",
+      "category": "code_evolution",
+      "footprint": "medium",
+      "local_status": "complete",
+      "description": "Dockerized iterative coding agent evaluating benchmarks, archiving scores, and editing its own code"
+    },
+    {
+      "name": "sia",
+      "path": "sia",
+      "url": "https://github.com/hexo-ai/sia",
+      "branch": "main",
+      "commit": "8c503030815fc69eb581f65c4ab02c1fc05062ec",
+      "category": "hybrid_evolution",
+      "footprint": "medium",
+      "local_status": "complete",
+      "description": "Meta/Target/Feedback loop updating both task-agent harness code and model weights"
+    },
+    {
+      "name": "SuperAGI",
+      "path": "SuperAGI",
+      "url": "https://github.com/TransformerOptimus/SuperAGI",
+      "branch": "main",
+      "commit": "c3c1982e7bd6a11cfed53c5a193ea502f924b1b6",
+      "category": "agent_runtime",
+      "footprint": "medium",
+      "local_status": "legacy_stack",
+      "description": "Older Celery/Postgres/GUI autonomous agent runner"
+    },
+    {
+      "name": "superpowers",
+      "path": "superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "branch": "main",
+      "commit": "44c9b2d6e889982ac18c27d05a19fefe335194e1",
+      "category": "workflow_skills",
+      "footprint": "tiny",
+      "local_status": "complete",
+      "description": "Composable engineering skills enforcing spec, plan, red/green TDD, and subagent review"
+    },
+    {
+      "name": "textgrad",
+      "path": "textgrad",
+      "url": "https://github.com/zou-group/textgrad",
+      "branch": "main",
+      "commit": "75e912e210864b61999781778cdf756d4468120f",
+      "category": "prompt_optimization",
+      "footprint": "light",
+      "local_status": "complete",
+      "description": "PyTorch-like automatic differentiation via LLM textual feedback gradients"
+    },
+    {
+      "name": "ultron",
+      "path": "ultron",
+      "url": "https://github.com/modelscope/ultron",
+      "branch": "main",
+      "commit": "801c16233a0c83cab7b7de9467513c5e0f44bf2c",
+      "category": "collective_intelligence",
+      "footprint": "medium",
+      "local_status": "complete",
+      "description": "FastAPI Memory Hub, Skill Hub (clustering/crystallization), Harness Hub, and Trajectory Hub (Twinkle SFT)"
+    },
+    {
+      "name": "voyager",
+      "path": "voyager",
+      "url": "https://github.com/minedojo/voyager",
+      "branch": "main",
+      "commit": "55e45a880755d0c8c66ca7fb5fe7962ac8974f89",
+      "category": "skill_library",
+      "footprint": "light",
+      "local_status": "complete",
+      "description": "Automatic curriculum, vector-indexed executable skill library, and error-feedback refinement loop"
+    }
+  ]
+}
