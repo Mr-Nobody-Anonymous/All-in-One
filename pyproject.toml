@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "all-in-one-ai"
+version = "0.1.0"
+description = "Standalone low-RAM AI agent runtime, local model router, FTS5 collective memory hub, and sequential self-evolution suite uniting all 23 All-in-One repositories."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+inference = ["httpx>=0.27"]
+evolution = ["textgrad>=0.1", "openevolve>=0.1"]
+sandbox = ["docker>=7.0"]
+
+[project.scripts]
+all-in-one = "all_in_one_ai.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

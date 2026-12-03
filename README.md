@@ -1,12 +1,42 @@
 # All-in-One
 
-Local model inference, persistent AI agent runtimes, collective memory hubs, and self-evolution repository index paired with [Kratos](https://github.com/Mr-Nobody-Anonymous/Kratos) inside [kratos-all-in-one](https://github.com/Mr-Nobody-Anonymous/kratos-all-in-one).
+Standalone local model inference, persistent AI agent runtime, collective memory, and self-evolution package (`all-in-one-ai`) containing the full source trees of all 23 cloned repositories under `<repo_name>/`.
 
-All 23 upstream repositories below are pinned as Git submodules by exact commit SHA.
+Pairs with [Kratos](https://github.com/Mr-Nobody-Anonymous/Kratos) inside [kratos-all-in-one](https://github.com/Mr-Nobody-Anonymous/kratos-all-in-one), or installs and runs by itself.
 
-## Cloned repositories and source contents (23)
+## Install and run standalone
 
-| Cloned repository | Unified tool name | AI plane | Source directories and modules | Role and notes |
+```bash
+git clone https://github.com/Mr-Nobody-Anonymous/All-in-One.git
+cd All-in-One
+pip install --no-deps -e .    # or run ./install.sh / ./install.ps1
+
+# Run unit tests (pure Python 3.10+ stdlib)
+python -m unittest discover -s tests -v
+
+# List all 23 repositories and callable tools
+all-in-one catalog
+all-in-one tools
+
+# Inspect any repository tool and run the standalone agent loop
+all-in-one invoke --tool hermes_runtime --action inspect
+all-in-one run --goal "Analyze logs and crystallize reusable skill" --provider dry_run
+
+# Start the stdio MCP server (23 repo tools + all_in_one_run)
+all-in-one mcp
+```
+
+To clone on a low-disk machine without downloading all 767 MB of upstream trees locally:
+
+```bash
+git clone --filter=blob:none --sparse https://github.com/Mr-Nobody-Anonymous/All-in-One.git
+cd All-in-One
+git sparse-checkout set src tests config scripts .github pyproject.toml README.md install.ps1 install.sh
+```
+
+## Included source repositories (23)
+
+| Cloned repository | Tool name | AI plane | Source directories and modules | Role and notes |
 |---|---|---|---|---|
 | [ollama](https://github.com/ollama/ollama) | `ollama_server` | `plane_2_models` | `cmd`, `api`, `openai`, `server`, `llama`, `llm`, `runner`, `tools` | Local OpenAI-compatible GGUF model runner, API server, and CLI |
 | [airllm](https://github.com/lyogavin/airllm) | `airllm_low_vram` | `plane_2_models` | `air_llm`, `examples`, `eval`, `training`, `rlhf` | Layer-wise and MoE per-expert streaming inference in 4-12 GB VRAM |
@@ -31,13 +61,3 @@ All 23 upstream repositories below are pinned as Git submodules by exact commit 
 | [self_improving_coding_agent](https://github.com/MaximeRobeyns/self_improving_coding_agent) | `sica_self_editor` | `plane_5_evolution_memory` | `runner.py`, `base_agent`, `benchmark_data`, `sandbox`, `scripts` | Dockerized iterative coding agent (runner.py, base_agent, sandbox) evaluating and editing itself |
 | [intercode](https://github.com/princeton-nlp/intercode) | `intercode_sandbox` | `plane_1_simulation` | `intercode`, `data`, `docker`, `experiments`, `run_demo.py` | Dockerized interactive Bash/SQL/Python code evaluation benchmark environment |
 | [deep-neuroevolution](https://github.com/uber-research/deep-neuroevolution) | `deep_neuroevolution_trainer` | `plane_5_evolution_memory` | `es_distributed`, `gpu_implementation`, `configurations`, `visual_inspector`, `scripts` | Distributed Evolution Strategies and DeepGA for training neural RL policies |
-
-## Selective checkout (low disk and RAM)
-
-```bash
-git clone https://github.com/Mr-Nobody-Anonymous/All-in-One.git
-cd All-in-One
-python scripts/init_selected.py evolution_infra
-```
-
-See `repos.manifest.json` for pinned commit SHAs, runtime requirements, and low-RAM footprint profiles.

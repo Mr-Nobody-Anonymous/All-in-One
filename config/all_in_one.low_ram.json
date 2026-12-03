@@ -1,0 +1,10 @@
+{
+  "profile": "low_ram_16gb",
+  "primary_provider": "ollama",
+  "ollama_base_url": "http://127.0.0.1:11434/v1",
+  "default_model": "qwen2.5:7b",
+  "allow_unofficial_providers": false,
+  "max_concurrent_models": 1,
+  "max_memory_cache_items": 256,
+  "require_hitl_for_self_modify": true
+}
