@@ -1,37 +1,66 @@
-# All-in-One
+# All-in-One: Self-Evolving AI Runtime and Optimizer Stack
 
-Standalone local model inference, persistent AI agent runtime, collective memory, and self-evolution package (`all-in-one-ai`) containing the full source trees of all 23 cloned repositories under `<repo_name>/`.
+`All-in-One` (`all-in-one-ai`) combines 23 open-source model serving, coding agent, collective memory, and self-improvement repositories into one installable Python package. Instead of treating an AI assistant as a static prompt wrapper, this repository wires together local inference, persistent tool execution, SQLite FTS5 memory, skill crystallization, and iterative code/prompt/weight evolution.
 
-Pairs with [Kratos](https://github.com/Mr-Nobody-Anonymous/Kratos) inside [kratos-all-in-one](https://github.com/Mr-Nobody-Anonymous/kratos-all-in-one), or installs and runs by itself.
+Pairs with [Kratos](https://github.com/Mr-Nobody-Anonymous/Kratos) inside [kratos-all-in-one](https://github.com/Mr-Nobody-Anonymous/kratos-all-in-one), or installs and runs standalone.
+
+## How the smart AI loop works
+
+```
++-------------------------------------------------------------------+
+| 1. LOCAL & LOW-VRAM INFERENCE                                     |
+|    ollama (GGUF API) | airllm (4-12 GB streaming) | kimi-k3-in-c  |
++---------------------------------^---------------------------------+
+                                  | OpenAI-compatible HTTP
++---------------------------------v---------------------------------+
+| 2. PERSISTENT RUNTIME, CODING WORKERS & SANDBOXES                 |
+|    hermes-agent | OpenHands | agent-zero | aider | EvoAgentX      |
+|    ouroboros (BIBLE.md constitution) | superpowers | intercode    |
++---------------------------------^---------------------------------+
+                                  | Trajectories & FTS5 recall
++---------------------------------v---------------------------------+
+| 3. COLLECTIVE MEMORY & SELF-EVOLUTION                             |
+|    ultron (Memory/Skill/Harness Hubs) | a-evolve (AgentWorkspace) |
+|    voyager (skill library) | evolver (GEP genes) | textgrad       |
+|    openevolve | sia | self_improving_coding_agent | deep-neuroevo |
++-------------------------------------------------------------------+
+```
+
+1. **Local inference (`ollama`, `airllm`, `kimi-k3-in-c`)**: Serves models locally on consumer GPUs or CPU/RAM without cloud lock-in. (`gpt4free` is included as a dev-only reference and disabled by default.)
+2. **Execution and sandboxing (`hermes-agent`, `OpenHands`, `agent-zero`, `aider`, `intercode`)**: Runs multi-step agent loops, browser/OS automation, git-aware code edits, and Dockerized coding benchmarks.
+3. **Memory and skill crystallization (`ultron`, `a-evolve`, `voyager`, `evolver`)**: Indexes past runs in SQLite FTS5 and promotes repeated successful patterns into reusable `SKILL.md` modules and compact strategy genes.
+4. **Sequential offline optimization (`textgrad`, `openevolve`, `sia`, `EvoAgentX`, `self_improving_coding_agent`, `deep-neuroevolution`)**: Improves prompts, algorithms, harness code, and policy weights one target at a time so 16 GB RAM machines stay responsive.
+5. **Constitutional safety (`ouroboros`, `AllInOneRuntime`)**: Gates self-modification actions behind `require_hitl_for_self_modify` and git-backed rollback.
 
 ## Install and run standalone
 
 ```bash
 git clone https://github.com/Mr-Nobody-Anonymous/All-in-One.git
 cd All-in-One
-pip install --no-deps -e .    # or run ./install.sh / ./install.ps1
+pip install --no-deps -e .    # or ./install.sh / ./install.ps1
 
-# Run unit tests (pure Python 3.10+ stdlib)
+# Verify package and safety gates (pure Python 3.10+ stdlib)
 python -m unittest discover -s tests -v
 
-# List all 23 repositories and callable tools
+# Inspect all 23 repositories and callable tools
 all-in-one catalog
 all-in-one tools
 
-# Inspect any repository tool and run the standalone agent loop
+# Call any repository as a tool or run the recall -> act -> crystallize loop
 all-in-one invoke --tool hermes_runtime --action inspect
-all-in-one run --goal "Analyze logs and crystallize reusable skill" --provider dry_run
+all-in-one run --goal "Analyze failure logs and crystallize reusable skill" --provider dry_run
 
 # Start the stdio MCP server (23 repo tools + all_in_one_run)
 all-in-one mcp
 ```
 
-To clone on a low-disk machine without downloading all 767 MB of upstream trees locally:
+For low-disk machines, clone only the lightweight runtime and check out upstream trees selectively:
 
 ```bash
 git clone --filter=blob:none --sparse https://github.com/Mr-Nobody-Anonymous/All-in-One.git
 cd All-in-One
 git sparse-checkout set src tests config scripts .github pyproject.toml README.md install.ps1 install.sh
+python scripts/init_selected.py evolution_infra
 ```
 
 ## Included source repositories (23)
