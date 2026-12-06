@@ -1,0 +1,21 @@
+{
+  "goal": "Inspect the engineering skill library and summarize the verification result.",
+  "provider": "dry_run",
+  "target": "skills",
+  "jobs": [
+    {
+      "name": "inspect-skill-library",
+      "phase": "execute",
+      "tool": "superpowers_workflow",
+      "image": "python:3.12",
+      "command": ["python", "-c", "from pathlib import Path; print('skill directories:', sum(p.is_dir() for p in Path('skills').iterdir()))"]
+    },
+    {
+      "name": "verify-skills-exist",
+      "phase": "evaluate",
+      "tool": "superpowers_workflow",
+      "image": "python:3.12",
+      "command": ["python", "-c", "from pathlib import Path; assert any(Path('skills').glob('*/SKILL.md')); print('skill files found')"]
+    }
+  ]
+}

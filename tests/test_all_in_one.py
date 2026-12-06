@@ -63,6 +63,48 @@ class TestAllInOne(unittest.TestCase):
         self.assertEqual(parsed["target"], "code")
         self.assertEqual(parsed["sequential_budget"]["max_concurrent_models"], 1)
 
+class TestWorkbench(unittest.TestCase):
+    def test_health_and_source_search(self) -> None:
+        from all_in_one_ai.workbench import project_health, source_search
+        rt = AllInOneRuntime(ROOT)
+        report = project_health(rt)
+        self.assertEqual(len(report['projects']), 23)
+        found = source_search(rt, 'class AllInOne', tool='superpowers_workflow', limit=2)
+        self.assertEqual(found['matches'], [])
+        found = source_search(rt, 'debugging', tool='superpowers_workflow', limit=2)
+        self.assertEqual(len(found['matches']), 2)
+        self.assertTrue(found['truncated'])
+        with self.assertRaises(ValueError):
+            source_search(rt, 'x', tool='unknown')
+
+    def test_execution_requires_approval_and_is_explicit(self) -> None:
+        from all_in_one_ai.workbench import execute_project
+        rt = AllInOneRuntime(ROOT)
+        with self.assertRaises(ValueError):
+            execute_project(rt, 'superpowers_workflow', [sys.executable, '-c', 'print(123)'])
+        result = execute_project(rt, 'superpowers_workflow', [sys.executable, '-c', 'print(123)'], approved=True)
+        self.assertTrue(result['ok'])
+        self.assertEqual(result['stdout'].strip(), '123')
+        with self.assertRaises(ValueError):
+            execute_project(rt, 'g4f_proxy', [sys.executable], approved=True)
+        self.assertFalse(rt.invoke('superpowers_workflow', 'execute')['ok'])
+
+    def test_recall_passed_to_provider_and_no_false_success(self) -> None:
+        from all_in_one_ai.runtime import AllInOneMemory
+        with tempfile.TemporaryDirectory() as tmp:
+            rt = AllInOneRuntime(ROOT, db_path=Path(tmp) / 'db.sqlite')
+            hub = AllInOneMemory(rt.db_path)
+            hub.add('note', 'uniquecontext useful reference')
+            hub.close()
+            prompts = []
+            rt.generate = lambda prompt, provider='dry_run': prompts.append(prompt) or 'answer'
+            result = rt.run_task('uniquecontext', provider='fake')
+            self.assertIn('uniquecontext useful reference', prompts[0])
+            self.assertEqual(result['outcome_status'], 'not_evaluated')
+            hub = AllInOneMemory(rt.db_path)
+            self.assertIsInstance(hub.recall('AND OR NOT'), list)
+            hub.close()
+
 
 if __name__ == "__main__":
     unittest.main()
